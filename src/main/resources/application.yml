@@ -10,10 +10,13 @@ spring:
   application:
     name: apisis
   datasource:
-    url: jdbc:mariadb://${DB_URL}/apisis?autoReconnect=true&rewriteBatchedStatements=true
+    url: jdbc:mariadb://${DB_URL}/app_apisis?autoReconnect=true&rewriteBatchedStatements=true&sslMode=verify-full
     username: ${DB_USERNAME}
     password: ${DB_PASSWORD}
     driver-class-name: org.mariadb.jdbc.Driver
+    hikari:
+      data-source-properties:
+        "[serverSslCert]": ${DB_CA_CERT}
   jpa:
     hibernate:
       ddl-auto: update
